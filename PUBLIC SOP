@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SOP – Weighbridge</title>
+
+<style>
+  :root{
+    --bg:#0b1020;
+    --card:#111a33;
+    --text:#e8ecff;
+    --muted:#a9b4d0;
+    --accent:#6ee7ff;
+    --border:rgba(255,255,255,.12);
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family: system-ui, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  .container{max-width:1050px;margin:auto;padding:24px 16px 60px}
+  header{
+    background:rgba(17,26,51,.9);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+  }
+  h1{margin:0}
+  .subtitle{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .nav{
+    margin:14px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .nav button, .nav a{
+    cursor:pointer;
+    color:var(--text);
+    font-size:13px;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .nav button:hover, .nav a:hover{background:rgba(110,231,255,.15)}
+  .card{
+    background:rgba(17,26,51,.92);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-top:14px;
+  }
+  h2{color:var(--accent);font-size:18px;margin:0 0 8px}
+  h3{margin:14px 0 6px}
+  ul,ol{margin:6px 0 0 18px}
+  li{margin:6px 0}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  th,td{
+    padding:10px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    vertical-align:top;
+  }
+  th{background:rgba(255,255,255,.06);text-align:left}
+  tr:last-child td{border-bottom:none}
+  .note{
+    margin-top:10px;
+    padding:10px;
+    border-left:3px solid var(--accent);
+    background:rgba(110,231,255,.08);
+    font-size:13px;
+    color:var(--muted);
+    border-radius:10px;
+  }
+  .footer{
+    text-align:center;
+    margin-top:20px;
+    color:var(--muted);
+    font-size:12px;
+  }
+  .footer button{
+    cursor:pointer;
+    margin-top:10px;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);
+    color:var(--text);
+  }
+  .footer button:hover{background:rgba(110,231,255,.15)}
+</style>
+
+<script>
+  // Works even when anchor jumps are blocked in some viewers
+  function goToSection(id){
+    const el = document.getElementById(id);
+    if(!el){
+      alert("Section not found: " + id);
+      return;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+</head>
+
+<body>
+<div class="container">
+
+<header id="top">
+  <h1>STANDARD OPERATING PROCEDURE – WEIGHBRIDGE</h1>
+  <p class="subtitle">Accurate, safe, and reliable vehicle & material weighing</p>
+</header>
+
+<!-- NAV BUTTONS (JS-based) -->
+<div class="nav">
+  <button type="button" onclick="goToSection('purpose')">Purpose</button>
+  <button type="button" onclick="goToSection('scope')">Scope</button>
+  <button type="button" onclick="goToSection('responsibility')">Responsibility</button>
+  <button type="button" onclick="goToSection('definitions')">Definitions</button>
+  <button type="button" onclick="goToSection('safety')">Safety</button>
+  <button type="button" onclick="goToSection('procedure')">Procedure</button>
+  <button type="button" onclick="goToSection('exceptions')">Exceptions</button>
+  <button type="button" onclick="goToSection('records')">Records</button>
+  <button type="button" onclick="goToSection('maintenance')">Calibration</button>
+
+  <!-- Optional: anchor link fallback (some browsers/viewers prefer this) -->
+  <a href="#top" title="Anchor fallback">#Top</a>
+</div>
+
+<section class="card" id="purpose">
+  <h2>1. Purpose</h2>
+  <p>To define a standardized procedure for accurate, safe, and reliable weighing of vehicles and materials using the weighbridge.</p>
+</section>
+
+<section class="card" id="scope">
+  <h2>2. Scope</h2>
+  <p>This SOP applies to all vehicles and materials involved in weighbridge operations at the facility.</p>
+</section>
+
+<section class="card" id="responsibility">
+  <h2>3. Responsibility</h2>
+  <table>
+    <tr><th style="width:35%">Role</th><th>Responsibility</th></tr>
+    <tr><td><b>Weighbridge Operator</b></td><td>Operate the weighbridge, record weights, issue weighment slips.</td></tr>
+    <tr><td><b>Security Personnel</b></td><td>Control vehicle movement and verify documents.</td></tr>
+    <tr><td><b>Maintenance Team</b></td><td>Maintain and calibrate the weighbridge.</td></tr>
+    <tr><td><b>Supervisor / Manager</b></td><td>Monitor compliance and approve exceptions.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="definitions">
+  <h2>4. Definitions</h2>
+  <table>
+    <tr><th style="width:30%">Term</th><th>Meaning</th></tr>
+    <tr><td><b>Gross Weight</b></td><td>Weight of vehicle with load</td></tr>
+    <tr><td><b>Tare Weight</b></td><td>Weight of empty vehicle</td></tr>
+    <tr><td><b>Net Weight</b></td><td>Gross Weight − Tare Weight (difference between Gross and Tare Weight)</td></tr>
+  </table>
+</section>
+
+<section class="card" id="safety">
+  <h2>5. Safety Precautions</h2>
+  <ul>
+    <li>Only authorized vehicles and personnel allowed (Weighbridge premises).</li>
+    <li>Speed limit on weighbridge: up to <b>5 km/h</b>.</li>
+    <li>No sudden braking or acceleration on the platform.</li>
+    <li>Ensure platform is clear of debris before weighing.</li>
+    <li>No person should stand on the weighbridge during weighing.</li>
+    <li>Confirm calibration validity (make sure machine is calibrated as per schedule).</li>
+  </ul>
+</section>
+
+<section class="card" id="procedure">
+  <h2>6. Weighbridge Operating Procedure</h2>
+
+  <h3>6.1 Pre-Operation Checks</h3>
+  <ul>
+    <li>Ensure weighbridge is clean and free from obstruction.</li>
+    <li>Verify zero reading before first weighing.</li>
+    <li>Check power supply and system connectivity.</li>
+  </ul>
+
+  <h3>6.2 Vehicle Entry</h3>
+  <ol>
+    <li>Security verifies vehicle documents (challan, delivery note, gate pass).</li>
+    <li>Vehicle is guided onto the weighbridge slowly.</li>
+    <li>Vehicle must be fully on the platform and stationary.</li>
+    <li>Engine should be switched off (if required by site rules).</li>
+  </ol>
+
+  <h3>6.3 Weighing Process</h3>
+  <ol start="5">
+    <li>Confirm vehicle positioning.</li>
+    <li>Record Gross Weight or Tare Weight as applicable (machine auto-records weight).</li>
+    <li>Note vehicle number, date, time, material, and party name in gate entry register.</li>
+    <li>Press <b>Enter</b> to generate weighment slip (system generated).</li>
+  </ol>
+  <div class="note"><b>Precaution:</b> Ensure stable weight reading before recording.</div>
+
+  <h3>6.4 Second Weighment (If Applicable)</h3>
+  <ul>
+    <li>After loading/unloading, vehicle returns for second weighing.</li>
+    <li>Record remaining weight.</li>
+    <li>System calculates Net Weight: <b>Net = Gross − Tare</b></li>
+  </ul>
+
+  <h3>6.5 Exit Procedure</h3>
+  <ul>
+    <li>Issue signed and stamped weighment slip.</li>
+    <li>Update weighbridge register/system.</li>
+    <li>Allow vehicle to exit safely.</li>
+  </ul>
+</section>
+
+<section class="card" id="exceptions">
+  <h2>7. Handling Exceptions</h2>
+  <ul>
+    <li>If weight fluctuates: recheck positioning and repeat weighing.</li>
+    <li>If system error occurs: stop operation and inform supervisor.</li>
+    <li>Manual weighing is not permitted without authorization.</li>
+  </ul>
+</section>
+
+<section class="card" id="records">
+  <h2>8. Documentation &amp; Records</h2>
+  <ul>
+    <li>Weighment slips</li>
+    <li>Daily weighbridge log</li>
+    <li>Calibration certificates</li>
+    <li>Maintenance and breakdown records</li>
+  </ul>
+</section>
+
+<section class="card" id="maintenance">
+  <h2>9. Calibration &amp; Maintenance</h2>
+  <ul>
+    <li>Calibration frequency: As per statutory requirement (monthly/quarterly/yearly).</li>
+    <li>Calibration to be done by authorized agency.</li>
+    <li>Preventive maintenance as per manufacturer guidelines.</li>
+    <li>Record all maintenance activities.</li>
+  </ul>
+
+  <div class="note">
+    <b>Note:</b> If unloading is followed by loading on the same vehicle, the vehicle must be moved to the weighbridge for weighing and thereafter aligned again for loading operations.
+  </div>
+
+  <h3>Additional Terms</h3>
+  <ul>
+    <li><b>MPE:</b> Maximum permissible error tolerance in %</li>
+    <li><b>Repeatability error:</b> ________</li>
+  </ul>
+</section>
+
+<div class="footer">
+  <div>Save as <b>weighbridge_sop.html</b> and open in Chrome/Edge for best results.</div>
+  <button type="button" onclick="goToSection('top')">⬆ Back to Top</button>
+</div>
+
+</div>
+</body>
+</html>
